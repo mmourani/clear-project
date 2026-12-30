@@ -1,30 +1,31 @@
 {
     "_readme": [
         "This file locks the dependencies of your project to a known state",
-        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#composer-lock-the-lock-file",
+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "27022e879ff469b6f19ba30a765fcb25",
+    "content-hash": "afc00736bc5d87f78f393573309239da",
     "packages": [
         {
             "name": "erusev/parsedown",
-            "version": "1.6.4",
+            "version": "1.8.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/erusev/parsedown.git",
-                "reference": "fbe3fe878f4fe69048bb8a52783a09802004f548"
+                "reference": "96baaad00f71ba04d76e45b4620f54d3beabd6f7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/erusev/parsedown/zipball/fbe3fe878f4fe69048bb8a52783a09802004f548",
-                "reference": "fbe3fe878f4fe69048bb8a52783a09802004f548",
+                "url": "https://api.github.com/repos/erusev/parsedown/zipball/96baaad00f71ba04d76e45b4620f54d3beabd6f7",
+                "reference": "96baaad00f71ba04d76e45b4620f54d3beabd6f7",
                 "shasum": ""
             },
             "require": {
-                "php": ">=5.3.0"
+                "ext-mbstring": "*",
+                "php": ">=7.1"
             },
             "require-dev": {
-                "phpunit/phpunit": "^4.8.35"
+                "phpunit/phpunit": "^7.5|^8.5|^9.6"
             },
             "type": "library",
             "autoload": {
@@ -49,7 +50,17 @@
                 "markdown",
                 "parser"
             ],
-            "time": "2017-11-14T20:44:03+00:00"
+            "support": {
+                "issues": "https://github.com/erusev/parsedown/issues",
+                "source": "https://github.com/erusev/parsedown/tree/1.8.0"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/erusev",
+                    "type": "github"
+                }
+            ],
+            "time": "2026-02-16T11:41:01+00:00"
         },
         {
             "name": "firebase/php-jwt",
@@ -208,7 +219,7 @@
             "keywords": [
                 "promise"
             ],
-            "time": "2017-10-06 12:25:00"
+            "time": "2017-10-06T12:25:00+00:00"
         },
         {
             "name": "guzzlehttp/psr7",
@@ -273,7 +284,7 @@
                 "uri",
                 "url"
             ],
-            "time": "2017-10-07 03:19:56"
+            "time": "2017-10-07T03:19:56+00:00"
         },
         {
             "name": "intervention/image",
@@ -441,7 +452,7 @@
                 "request",
                 "response"
             ],
-            "time": "2016-08-06 14:39:51"
+            "time": "2016-08-06T14:39:51+00:00"
         },
         {
             "name": "ramsey/uuid",
@@ -523,7 +534,7 @@
                 "identifier",
                 "uuid"
             ],
-            "time": "2017-11-09 03:25:25"
+            "time": "2017-11-09T03:25:25+00:00"
         }
     ],
     "packages-dev": [
@@ -697,36 +708,46 @@
         },
         {
             "name": "mpociot/vat-calculator",
-            "version": "1.7.1",
+            "version": "v3.26.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/mpociot/vat-calculator.git",
-                "reference": "847696db481afa567b7216541a4e3a29b4968966"
+                "url": "https://github.com/laravel/vat-calculator.git",
+                "reference": "2e56a6bda813a4f54328f522869326face2d2663"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mpociot/vat-calculator/zipball/847696db481afa567b7216541a4e3a29b4968966",
-                "reference": "847696db481afa567b7216541a4e3a29b4968966",
+                "url": "https://api.github.com/repos/laravel/vat-calculator/zipball/2e56a6bda813a4f54328f522869326face2d2663",
+                "reference": "2e56a6bda813a4f54328f522869326face2d2663",
                 "shasum": ""
             },
             "require": {
+                "ext-json": "*",
                 "ext-soap": "*",
-                "php": ">=5.5.9"
+                "php": "^7.3|~8.0.0|~8.1.0|~8.2.0|~8.3.0|~8.4.0|~8.5.0"
             },
             "require-dev": {
-                "illuminate/support": "~5.0",
-                "illuminate/validation": "~5.0",
-                "mockery/mockery": "dev-master",
-                "orchestra/testbench": "~3.0",
-                "phpunit/phpunit": "4.7.*"
+                "illuminate/contracts": "^6.0|^7.0|^8.0|^9.0|^10.0|^11.0|^12.0|^13.0",
+                "mockery/mockery": "^1.3.3",
+                "orchestra/testbench": "^4.0|^5.0|^6.0|^7.0|^8.0|^9.0|^10.0|^11.0",
+                "phpunit/phpunit": "^9.5|^10.0|^11.0"
             },
             "type": "library",
+            "extra": {
+                "laravel": {
+                    "aliases": {
+                        "VatCalculator": "Mpociot\\VatCalculator\\Facades\\VatCalculator"
+                    },
+                    "providers": [
+                        "Mpociot\\VatCalculator\\VatCalculatorServiceProvider"
+                    ]
+                },
+                "branch-alias": {
+                    "dev-master": "3.x-dev"
+                }
+            },
             "autoload": {
-                "classmap": [
-                    "src/controllers/Controller.php"
-                ],
-                "psr-0": {
-                    "Mpociot\\VatCalculator": "src/"
+                "psr-4": {
+                    "Mpociot\\VatCalculator\\": "src/"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
@@ -737,6 +758,10 @@
                 {
                     "name": "Marcel Pociot",
                     "email": "m.pociot@gmail.com"
+                },
+                {
+                    "name": "Dries Vints",
+                    "homepage": "https://driesvints.com"
                 }
             ],
             "description": "EU VAT calculation, the way it should be.",
@@ -749,7 +774,11 @@
                 "vat",
                 "vat calculation"
             ],
-            "time": "2016-06-16T09:27:14+00:00"
+            "support": {
+                "issues": "https://github.com/laravel/vat-calculator/issues",
+                "source": "https://github.com/laravel/vat-calculator/tree/v3.26.0"
+            },
+            "time": "2026-04-15T13:01:15+00:00"
         },
         {
             "name": "myclabs/deep-copy",
@@ -2025,11 +2054,12 @@
     ],
     "aliases": [],
     "minimum-stability": "dev",
-    "stability-flags": [],
+    "stability-flags": {},
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
         "php": ">=5.5.9"
     },
-    "platform-dev": []
+    "platform-dev": {},
+    "plugin-api-version": "2.9.0"
 }
